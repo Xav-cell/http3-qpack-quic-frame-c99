@@ -1,0 +1,111 @@
+{
+  "quic_varint_mops": [
+    {
+      "width": "1-byte",
+      "mops_roundtrip": 92.04
+    },
+    {
+      "width": "2-byte",
+      "mops_roundtrip": 91.92
+    },
+    {
+      "width": "4-byte",
+      "mops_roundtrip": 57.3
+    },
+    {
+      "width": "8-byte",
+      "mops_roundtrip": 32.74
+    }
+  ],
+  "quic_frame_mfps": [
+    {
+      "frame": "PING",
+      "mfps_roundtrip": 15.46
+    },
+    {
+      "frame": "ACK+ECN",
+      "mfps_roundtrip": 5.44
+    },
+    {
+      "frame": "CRYPTO(64B)",
+      "mfps_roundtrip": 9.06
+    },
+    {
+      "frame": "STREAM(64B)",
+      "mfps_roundtrip": 11.67
+    }
+  ],
+  "qpack_bench": {
+    "requests": 1000,
+    "raw_http1_bytes": 403932,
+    "modes": [
+      {
+        "mode": "Static-Only",
+        "wire_bytes": 241341,
+        "savings_pct": 40.25,
+        "encode_mbs": 70.19,
+        "decode_mbs": 161.5
+      },
+      {
+        "mode": "Static+Huffman",
+        "wire_bytes": 189004,
+        "savings_pct": 53.21,
+        "encode_mbs": 145.58,
+        "decode_mbs": 64.26
+      },
+      {
+        "mode": "Static+Dynamic+Huffman",
+        "wire_bytes": 41171,
+        "savings_pct": 89.81,
+        "encode_mbs": 22.9,
+        "decode_mbs": 690.69
+      }
+    ],
+    "warmup_curve": [
+      [
+        1,
+        199
+      ],
+      [
+        2,
+        56
+      ],
+      [
+        3,
+        53
+      ],
+      [
+        6,
+        52
+      ],
+      [
+        11,
+        34
+      ],
+      [
+        26,
+        34
+      ],
+      [
+        51,
+        34
+      ],
+      [
+        101,
+        34
+      ],
+      [
+        251,
+        35
+      ],
+      [
+        501,
+        36
+      ],
+      [
+        1000,
+        36
+      ]
+    ]
+  }
+}

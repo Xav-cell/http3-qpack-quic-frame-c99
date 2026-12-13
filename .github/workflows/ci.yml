@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & Run Release Tests
+        run: make test
+      - name: Build & Run ASan + UBSan Tests
+        run: make asan
+      - name: Run Benchmark Smoke Check
+        run: make build/bench_h3_quic && ./build/bench_h3_quic > /dev/null
